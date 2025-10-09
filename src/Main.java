@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-import static jdk.internal.icu.text.UTF16.charAt;
+//import static jdk.internal.icu.text.UTF16.charAt;
 
 //public class Main {
 //    public static void main(String[] args) {
@@ -11,34 +11,25 @@ import static jdk.internal.icu.text.UTF16.charAt;
 //        //b. Realizar el diagrama de flujo
 //        //c. Realizar el programa en Java
 
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.println("Numero 1: ");
-        int n1 = sc.nextInt();
-        System.out.println("Numero 2: ");
-        int n2 = sc.nextInt();
-
-        for (int i = n1; i < n2; i++) {
-            if (n1 < n2) {
-                for (int j = n1; j < n2; j++) {
-
-                }
-                System.out.println(i);
-            }
-        }
-
-    }
-}
-
-
-
-
-
-
-
-
-
+//public class Main {
+//    public static void main(String[] args) {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.println("Numero 1: ");
+//        int n1 = sc.nextInt();
+//        System.out.println("Numero 2: ");
+//        int n2 = sc.nextInt();
+//
+//        for (int i = n1; i < n2; i++) {
+//            if (n1 < n2) {
+//                for (int j = n1; j < n2; j++) {
+//
+//                }
+//                System.out.println(i);
+//            }
+//        }
+//
+//    }
+//}
 
 
 //
@@ -216,19 +207,16 @@ public class Main {
 //        String DNI = null;
 //
 //        do {
-//
 //            if (!DNI.equals("0")) {
-//                boolean resultado = validateDNI(DNI); // usamos o retorno
+//                boolean ValidadorDni = validateDNI(DNI); // usamos o retorno
 //
-//                if (resultado) {
-//                    System.out.println("✅ DNI válido");
+//                if (ValidadorDni) {
+//                    System.out.println("DNI válido");
 //                } else {
-//                    System.out.println("❌ DNI inválido");
+//                    System.out.println("DNI inválido.");
 //                }
 //            }
-//
 //        } while (!DNI.equals("0")); // enquanto for diferente de "0"
-//
 //    }
 //
 //    public static boolean validateDNI(String validar) {
@@ -236,10 +224,10 @@ public class Main {
 //        String documentoValido;
 //        int sumaNumeros = 0;
 //
-//        for (int i = 1; i < validar.length(); i++) {
 //            if (validar.length() != 9) {
 //                return false;
 //            }
+//
 //            for (int j = 0; j < 9; j++) {
 //                return
 //
@@ -254,3 +242,81 @@ public class Main {
 //        }
 //    }
 //}
+
+//Una empresa necesita una aplicación para validar DNI. El programa deberá de
+//pedir DNIs en la clase main hasta que escribamos un 0 para salir. Debemos
+//hacer otra clase que se llame ValidadorDni que llamando a una función de su
+//clase “validar()” nos devuelva un Boolean. Los DNI cumplan el patrón descrito
+//por la administración
+//a. Longitud de 9 caracteres.
+//b. Los caracteres de 1 al 8 deben de ser números, el noveno será letra.
+//c. No son válidos los siguientes DNI: 00000000T, 00000001R, 99999999R.
+//d. La letra se calcula dividiendo los 8 dígitos entre 23. El resultado del resto
+//de esa división determina la letra según la siguiente tabla.
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("");
+        validadorDNI("12345678N");
+    }
+
+    public static boolean validadorDNI(String dni) {
+
+        String[] letras = {"T, R, W, A, G, M, Y, F, P, D, X, B, N, J, Z, S, Q, V, H, L, C, K, E"};
+
+        char letra = dni.charAt(8);
+
+        if (dni.equals("00000000T") || dni.equals("00000001R") || dni.equals("99999999R")) return false;
+
+        if (dni.length() != 9) return false;
+        int numero = Integer.parseInt(dni.substring(0, 8));
+        char letraCorrecta= letras.charAt(numeros % 23);
+        return letraCorrecta == letra;
+
+        }
+}
+
+
+
+
+
+
+//        for (int i = 0; i < dni.length() - 1; i++) {
+//            char letra = dni.charAt(i);
+//
+//            if (dni.charAt(i) == 9) {
+//                System.out.println(dni.charAt(i));
+//            }
+//            if (!Character.isLetter(letra)) ;
+//            return false;
+//
+//
+//        }
+//        return false;
+
+//        try {
+//            if (!numero) {
+//                return false;
+//            }
+//        } catch (Exception e) {
+//            throw new RuntimeException(e);
+//        }
+//        if (!letra) {
+//            return false;
+//        }
+//
+//        System.out.println(numero);
+//        System.out.println(letra);
+
+//            try {
+//                System.out.println(dni.charAt(i));
+//            } catch (ArrayIndexOutOfBoundsException e) {
+//                return false;
+//            }
+//
+//        }
+
+//        return false;
+
