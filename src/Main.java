@@ -258,65 +258,47 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
+        String dni;
+
+        do {
+            System.out.println("Ingrese DNI: ");
+            dni = sc.nextLine();
+
+        } while (sc.hasNextLine());
+
         System.out.println("");
-        validadorDNI("12345678N");
+        validarDNI("12345678N");
     }
 
-    public static boolean validadorDNI(String dni) {
+    public static boolean validarDNI(String dni) {
 
-        String[] letras = {"T, R, W, A, G, M, Y, F, P, D, X, B, N, J, Z, S, Q, V, H, L, C, K, E"};
+        char[] letrasDNI = {'T', 'R', 'W', 'A', 'G', 'M', 'Y', 'F', 'P', 'D', 'X', 'B', 'N', 'J', 'Z', 'S', 'Q', 'V', 'H', 'L', 'C', 'K', 'E'};
+
+
+        if (dni.length() != 9) {
+            return false;
+        }
+
 
         char letra = dni.charAt(8);
+        int numDni;
+        try {
+            int numDni = Integer.parseInt(dni.substring(0, 8));
 
-        if (dni.equals("00000000T") || dni.equals("00000001R") || dni.equals("99999999R")) return false;
-
-        if (dni.length() != 9) return false;
-        int numero = Integer.parseInt(dni.substring(0, 8));
-        char letraCorrecta= letras.charAt(numeros % 23);
-        return letraCorrecta == letra;
-
+        } catch (Exception e) {
+            System.out.println("Primeiros 8 digitos incorretos");
+            return false;
         }
+        if (!Character.isLetter(letrasDNI[0])) {
+            return false;
+        }
+        if (dni.equals("00000000T") || dni.equals("00000001R") || dni.equals("99999999R")) {
+            return false;
+        }
+        int resto = numDni % 23;
+        if (letra != letrasDNI[23]) {
+            return false;
+        }
+        return true;
+    }
 }
-
-
-
-
-
-
-//        for (int i = 0; i < dni.length() - 1; i++) {
-//            char letra = dni.charAt(i);
-//
-//            if (dni.charAt(i) == 9) {
-//                System.out.println(dni.charAt(i));
-//            }
-//            if (!Character.isLetter(letra)) ;
-//            return false;
-//
-//
-//        }
-//        return false;
-
-//        try {
-//            if (!numero) {
-//                return false;
-//            }
-//        } catch (Exception e) {
-//            throw new RuntimeException(e);
-//        }
-//        if (!letra) {
-//            return false;
-//        }
-//
-//        System.out.println(numero);
-//        System.out.println(letra);
-
-//            try {
-//                System.out.println(dni.charAt(i));
-//            } catch (ArrayIndexOutOfBoundsException e) {
-//                return false;
-//            }
-//
-//        }
-
-//        return false;
-
